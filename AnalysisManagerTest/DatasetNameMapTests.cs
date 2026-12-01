@@ -54,9 +54,11 @@ namespace AnalysisManagerTest
             Console.WriteLine("Longest common string:");
             Console.WriteLine(longestCommonString);
 
-            Assert.That(longestCommonString, Is.EqualTo(expectedLongestCommonString));
-
-            Assert.That(warnings, Has.Count.EqualTo(0), "Warnings were reported");
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(longestCommonString, Is.EqualTo(expectedLongestCommonString));
+                Assert.That(warnings, Has.Count.EqualTo(0), "Warnings were reported");
+            }
         }
 
         [Test]
