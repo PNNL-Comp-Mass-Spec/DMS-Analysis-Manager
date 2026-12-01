@@ -162,7 +162,7 @@
       <Version>1.1.24</Version>
     </PackageReference>
     <PackageReference Include="ProteinFileReader">
-      <Version>3.1.0</Version>
+      <Version>3.2.10</Version>
     </PackageReference>
     <PackageReference Include="R.NET">
       <Version>1.9.0</Version>
@@ -177,7 +177,7 @@
       <Version>4.2.67</Version>
     </PackageReference>
     <PackageReference Include="UIMFLibrary">
-      <Version>3.8.30</Version>
+      <Version>3.8.31</Version>
     </PackageReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
