@@ -2600,6 +2600,11 @@
             Scan
             </summary>
         </member>
+        <member name="F:PHRPReader.Data.TopPICSynFileColumns.RetentionTime">
+            <summary>
+            Retention time (elution time)
+            </summary>
+        </member>
         <member name="F:PHRPReader.Data.TopPICSynFileColumns.Prsm_ID">
             <summary>
             Proteoform spectrum match ID
@@ -2608,6 +2613,11 @@
         <member name="F:PHRPReader.Data.TopPICSynFileColumns.Spectrum_ID">
             <summary>
             Spectrum ID
+            </summary>
+        </member>
+        <member name="F:PHRPReader.Data.TopPICSynFileColumns.Precursor_ID">
+            <summary>
+            Precursor ID
             </summary>
         </member>
         <member name="F:PHRPReader.Data.TopPICSynFileColumns.FragMethod">
@@ -2643,14 +2653,39 @@
             This is (M+H)+
             </remarks>
         </member>
+        <member name="F:PHRPReader.Data.TopPICSynFileColumns.NTerminal_Label_Mass">
+            <summary>
+            N-Terminal label mass
+            </summary>
+        </member>
+        <member name="F:PHRPReader.Data.TopPICSynFileColumns.Previous_Amino_Acid">
+            <summary>
+            Previous amino acid
+            </summary>
+        </member>
         <member name="F:PHRPReader.Data.TopPICSynFileColumns.Peptide">
             <summary>
             Peptide sequence with prefix and suffix residues and also with modification mass values, e.g. [42.01]
             </summary>
         </member>
+        <member name="F:PHRPReader.Data.TopPICSynFileColumns.Next_Amino_Acid">
+            <summary>
+            Next amino acid
+            </summary>
+        </member>
         <member name="F:PHRPReader.Data.TopPICSynFileColumns.Proteoform_ID">
             <summary>
             Proteoform ID
+            </summary>
+        </member>
+        <member name="F:PHRPReader.Data.TopPICSynFileColumns.Proteoform_Intensity">
+            <summary>
+            Proteoform intensity
+            </summary>
+        </member>
+        <member name="F:PHRPReader.Data.TopPICSynFileColumns.Feature_ID">
+            <summary>
+            Feature ID
             </summary>
         </member>
         <member name="F:PHRPReader.Data.TopPICSynFileColumns.Feature_Intensity">
@@ -2702,12 +2737,17 @@
         </member>
         <member name="F:PHRPReader.Data.TopPICSynFileColumns.Unexpected_Mod_Count">
             <summary>
-            Unexpected Mod Count
+            Unexpected mod count
+            </summary>
+        </member>
+        <member name="F:PHRPReader.Data.TopPICSynFileColumns.Unexpected_Modifications_Details">
+            <summary>
+            Unexpected modifications details
             </summary>
         </member>
         <member name="F:PHRPReader.Data.TopPICSynFileColumns.Peak_Count">
             <summary>
-            Peak Count
+            Peak count
             </summary>
         </member>
         <member name="F:PHRPReader.Data.TopPICSynFileColumns.Matched_Peak_Count">
@@ -2718,6 +2758,16 @@
         <member name="F:PHRPReader.Data.TopPICSynFileColumns.Matched_Fragment_Ion_Count">
             <summary>
             Matched fragment ion count
+            </summary>
+        </member>
+        <member name="F:PHRPReader.Data.TopPICSynFileColumns.Matched_Exp_Fragments">
+            <summary>
+            Matched experimental fragment ions
+            </summary>
+        </member>
+        <member name="F:PHRPReader.Data.TopPICSynFileColumns.Matched_Theo_Fragments">
+            <summary>
+            Matched theoretical fragment ions
             </summary>
         </member>
         <member name="F:PHRPReader.Data.TopPICSynFileColumns.PValue">
@@ -2735,22 +2785,37 @@
         </member>
         <member name="F:PHRPReader.Data.TopPICSynFileColumns.EValue">
             <summary>
-            E-Value
+            E-value
             </summary>
         </member>
         <member name="F:PHRPReader.Data.TopPICSynFileColumns.QValue">
             <summary>
-            Q Value
+            Q value
             </summary>
         </member>
         <member name="F:PHRPReader.Data.TopPICSynFileColumns.Proteoform_QValue">
             <summary>
-            Proteoform Q Value
+            Proteoform Q value
+            </summary>
+        </member>
+        <member name="F:PHRPReader.Data.TopPICSynFileColumns.Protein_Level_QValue">
+            <summary>
+            Protein level Q value
+            </summary>
+        </member>
+        <member name="F:PHRPReader.Data.TopPICSynFileColumns.Proteoform_Classification">
+            <summary>
+            Proteoform classification
             </summary>
         </member>
         <member name="F:PHRPReader.Data.TopPICSynFileColumns.VariablePTMs">
             <summary>
             Variable PTMs
+            </summary>
+        </member>
+        <member name="F:PHRPReader.Data.TopPICSynFileColumns.Variable_PTMs_Details">
+            <summary>
+            Variable PTMs details
             </summary>
         </member>
         <member name="T:PHRPReader.Data.XTandemSynFileColumns">
