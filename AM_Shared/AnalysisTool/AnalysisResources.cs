@@ -1363,13 +1363,11 @@ namespace AnalysisManagerBase.AnalysisTool
         /// </summary>
         /// <param name="proteinCollectionInfo">Protein collection info instance</param>
         /// <param name="targetDirectory">Directory where file will be created</param>
-        /// <param name="decoyProteinsUseXXX">When true, decoy protein names start with XXX_</param>
         /// <param name="previewMode">Set to true to show the filename that would be retrieved</param>
         /// <returns>True if success, false if an error</returns>
         protected bool CreateFastaFile(
             ProteinCollectionInfo proteinCollectionInfo,
             string targetDirectory,
-            bool decoyProteinsUseXXX,
             bool previewMode)
         {
             if (mDebugLevel >= 1)
@@ -1403,10 +1401,7 @@ namespace AnalysisManagerBase.AnalysisTool
             {
                 try
                 {
-                    mFastaTools = new OrganismDatabaseHandler.ProteinExport.GetFASTAFromDMS(connectionStringToUse)
-                    {
-                        DecoyProteinsUseXXX = decoyProteinsUseXXX
-                    };
+                    mFastaTools = new OrganismDatabaseHandler.ProteinExport.GetFASTAFromDMS(connectionStringToUse);
 
                     RegisterEvents(mFastaTools);
 
@@ -4883,7 +4878,6 @@ namespace AnalysisManagerBase.AnalysisTool
         /// Maximum FASTA file size to retrieve when retrieving a legacy (standalone) FASTA file
         /// Returns false if the file was not copied because it is too large</param>
         /// <param name="fastaFileSizeGB">Output: FASTA file size, in GB</param>
-        /// <param name="decoyProteinsUseXXX">When true, decoy protein names start with XXX_ (defaults to true as of April 2019)</param>
         /// <param name="previewMode">Set to true to show the filename that would be retrieved</param>
         /// <returns>True if success, false if an error</returns>
         protected bool RetrieveOrgDB(
@@ -4891,7 +4885,6 @@ namespace AnalysisManagerBase.AnalysisTool
             out CloseOutType resultCode,
             float maxLegacyFASTASizeGB,
             out double fastaFileSizeGB,
-            bool decoyProteinsUseXXX = true,
             bool previewMode = false)
         {
             const int FREE_SPACE_THRESHOLD_PERCENT = 20;
@@ -4990,7 +4983,7 @@ namespace AnalysisManagerBase.AnalysisTool
                 }
 
                 // Make a new FASTA file from scratch
-                if (!CreateFastaFile(proteinCollectionInfo, orgDbDirectoryPath, decoyProteinsUseXXX, previewMode))
+                if (!CreateFastaFile(proteinCollectionInfo, orgDbDirectoryPath, previewMode))
                 {
                     // There was a problem. Log entries in lower-level routines provide documentation
                     resultCode = CloseOutType.CLOSEOUT_FILE_NOT_FOUND;
