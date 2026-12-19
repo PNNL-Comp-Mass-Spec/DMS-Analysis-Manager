@@ -32,16 +32,17 @@ namespace AnalysisManagerFragPipePlugIn
     // ReSharper disable once UnusedMember.Global
     public class AnalysisToolRunnerFragPipe : AnalysisToolRunnerBase
     {
-        // Ignore Spelling: Adoptium, dia, diann, dms, frag, fragpipe, jre, numpy, tmt, svc-dms
+        // Ignore Spelling: Adoptium, deisotoping, dia, diann, dms, frag, fragpipe, jre, numpy, tmt, svc-dms, workdir
 
         public const string ANNOTATION_FILE_SUFFIX = "_annotation.txt";
 
-        private const string FRAGPIPE_INSTANCE_DIRECTORY = "FragPipe_v24.0";
+        private const string FRAGPIPE_INSTANCE_DIRECTORY = "FragPipe_v25.0";
 
         private const string FRAGPIPE_BATCH_FILE_PATH = FRAGPIPE_INSTANCE_DIRECTORY + @"\bin\fragpipe.bat";
 
         private const string FRAGPIPE_TOOLS_DIRECTORY_PATH = FRAGPIPE_INSTANCE_DIRECTORY + @"\tools";
 
+        [Obsolete("FragPipe v25 uses FragDIA instead of DIA-NN")]
         private const string FRAGPIPE_DIANN_FILE_PATH = FRAGPIPE_INSTANCE_DIRECTORY + @"\tools\diann\1.8.2_beta_8\windows\DiaNN.exe";
 
         private const string FRAGPIPE_CONSOLE_OUTPUT = "FragPipe_ConsoleOutput.txt";
@@ -86,7 +87,7 @@ namespace AnalysisManagerFragPipePlugIn
         private string mFragPipeVersion;
 
         /// <summary>
-        /// Path to fragpipe.bat, e.g. C:\DMS_Programs\FragPipe\FragPipe_v24.0\bin\fragpipe.bat
+        /// Path to fragpipe.bat, e.g. C:\DMS_Programs\FragPipe\FragPipe_v25.0\bin\fragpipe.bat
         /// </summary>
         private string mFragPipeProgLoc;
 
@@ -144,7 +145,7 @@ namespace AnalysisManagerFragPipePlugIn
                     return CloseOutType.CLOSEOUT_FAILED;
                 }
 
-                // Determine the path to the FragPipe batch file, e.g. C:\DMS_Programs\FragPipe\FragPipe_v24.0\bin\fragpipe.bat
+                // Determine the path to the FragPipe batch file, e.g. C:\DMS_Programs\FragPipe\FragPipe_v25.0\bin\fragpipe.bat
 
                 mFragPipeProgLoc = DetermineProgramLocation("FragPipeProgLoc", FRAGPIPE_BATCH_FILE_PATH);
 
@@ -531,7 +532,7 @@ namespace AnalysisManagerFragPipePlugIn
         /// <summary>
         /// Determine the path to the FragPipe tools directory
         /// </summary>
-        /// <param name="toolsDirectory">Output: path to the tools directory below the FragPipe instance directory (FRAGPIPE_INSTANCE_DIRECTORY), e.g. C:\DMS_Programs\FragPipe\FragPipe_v24.0\tools</param>
+        /// <param name="toolsDirectory">Output: path to the tools directory below the FragPipe instance directory (FRAGPIPE_INSTANCE_DIRECTORY), e.g. C:\DMS_Programs\FragPipe\FragPipe_v25.0\tools</param>
         /// <param name="fragPipeProgLoc">Output: path to the FragPipe directory below DMS_Programs, e.g. C:\DMS_Programs\FragPipe</param>
         /// <returns>True if the directory was found, false if missing or an error</returns>
         private bool DetermineFragPipeToolLocations(out DirectoryInfo toolsDirectory, out string fragPipeProgLoc)
@@ -588,38 +589,46 @@ namespace AnalysisManagerFragPipePlugIn
                     return false;
                 }
 
-                fragPipePaths = new FragPipeProgramPaths(toolsDirectory)
-                {
-                    DiannExe = new FileInfo(Path.Combine(fragPipeProgLoc, FRAGPIPE_DIANN_FILE_PATH))
-                };
-
-                if (!fragPipePaths.DiannExe.Exists)
-                {
-                    LogError("Cannot find the DiaNN executable: " + fragPipePaths.DiannExe.FullName, true);
-                    return false;
-                }
-
-                // Verify that Python.exe exists
-                // Prior to May 2025, used Python3ProgLoc, which is "C:\Python3"
-                // FragPipe v24 ships with Python 3.11.11, which is tracked by manager parameter FragPipePython3ProgLoc, with value C:\DMS_Programs\FragPipe\FragPipe_v24.0\python
-
-                var pythonExePath = GetPythonProgLoc(mMgrParams, out var errorMessage, "FragPipePython3ProgLoc");
-
-                if (string.IsNullOrWhiteSpace(pythonExePath))
-                {
-                    LogError(errorMessage);
-                    return false;
-                }
-
-                fragPipePaths.PythonExe = new FileInfo(pythonExePath);
-
-                if (!fragPipePaths.PythonExe.Exists)
-                {
-                    LogError("Python executable not found at: " + fragPipePaths.PythonExe.FullName, true);
-                    return false;
-                }
-
+                fragPipePaths = new FragPipeProgramPaths(toolsDirectory);
                 return true;
+
+                /*
+                 * The following applied to FragPipe v24 but not v25, which does not use DiaNN or Python
+                 *
+                    fragPipePaths = new FragPipeProgramPaths(toolsDirectory)
+                    {
+                        DiannExe = new FileInfo(Path.Combine(fragPipeProgLoc, FRAGPIPE_DIANN_FILE_PATH))
+                    };
+
+                    if (!fragPipePaths.DiannExe.Exists)
+                    {
+                        LogError("Cannot find the DiaNN executable: " + fragPipePaths.DiannExe.FullName, true);
+                        return false;
+                    }
+
+                    // Verify that Python.exe exists
+                    // Prior to May 2025, used Python3ProgLoc, which is "C:\Python3"
+                    // FragPipe v24 includes Python 3.11.11, which is tracked by manager parameter FragPipePython3ProgLoc, with value C:\DMS_Programs\FragPipe\FragPipe_v24.0\python
+                    // FragPipe v25 does not use Python
+
+                    var pythonExePath = GetPythonProgLoc(mMgrParams, out var errorMessage, "FragPipePython3ProgLoc");
+
+                    if (string.IsNullOrWhiteSpace(pythonExePath))
+                    {
+                        LogError(errorMessage);
+                        return false;
+                    }
+
+                    fragPipePaths.PythonExe = new FileInfo(pythonExePath);
+
+                    if (!fragPipePaths.PythonExe.Exists)
+                    {
+                        LogError("Python executable not found at: " + fragPipePaths.PythonExe.FullName, true);
+                        return false;
+                    }
+
+                    return true;
+                */
             }
             catch (Exception ex)
             {
@@ -2202,8 +2211,11 @@ namespace AnalysisManagerFragPipePlugIn
 
             // ReSharper disable CommentTypo
 
-            // Example command line:
-            // fragpipe.bat --headless --ram 0 --threads 15 --workflow C:\DMS_WorkDir\FragPipe_TMT16-phospho_2024-09-09.workflow --manifest C:\DMS_WorkDir\datasets.fp-manifest --workdir C:\DMS_WorkDir --config-tools-folder C:\DMS_Programs\FragPipe\FragPipe_v24.0\tools --config-diann C:\DMS_Programs\FragPipe\FragPipe_v24.0\tools\diann\1.8.2_beta_8\win\DiaNN.exe --config-python C:\Python3\python.exe
+            // Example command line for FragPipe v25
+            // fragpipe.bat --headless --ram 0 --threads 15 --workflow C:\DMS_WorkDir\FragPipe_TMT16-phospho_2024-09-09.workflow --manifest C:\DMS_WorkDir\datasets.fp-manifest --workdir C:\DMS_WorkDir
+
+            // Example command line for FragPipe v24
+            // fragpipe.bat --headless --ram 0 --threads 15 --workflow C:\DMS_WorkDir\FragPipe_TMT16-phospho_2024-09-09.workflow --manifest C:\DMS_WorkDir\datasets.fp-manifest --workdir C:\DMS_WorkDir --config-tools-folder C:\DMS_Programs\FragPipe\FragPipe_v25.0\tools --config-diann C:\DMS_Programs\FragPipe\FragPipe_v25.0\tools\diann\1.8.2_beta_8\win\DiaNN.exe --config-python C:\Python3\python.exe
 
             // ReSharper restore CommentTypo
 
@@ -2217,9 +2229,11 @@ namespace AnalysisManagerFragPipePlugIn
             arguments.AppendFormat(" --manifest {0}", manifestFilePath);
 
             arguments.AppendFormat(" --workdir {0}", mWorkDir);
-            arguments.AppendFormat(" --config-tools-folder {0}", fragPipePaths.ToolsDirectory.FullName);
-            arguments.AppendFormat(" --config-diann {0}", fragPipePaths.DiannExe.FullName);
-            arguments.AppendFormat(" --config-python {0}", fragPipePaths.PythonExe.FullName);
+
+            // The following are not needed for FragPipe v25, which always uses the standard tools directory and does not use DiaNN or Python
+            // arguments.AppendFormat(" --config-tools-folder {0}", fragPipePaths.ToolsDirectory.FullName);
+            // arguments.AppendFormat(" --config-diann {0}", fragPipePaths.DiannExe.FullName);
+            // arguments.AppendFormat(" --config-python {0}", fragPipePaths.PythonExe.FullName);
 
             if (fragPipeBatchFile.Directory == null)
             {
@@ -2295,8 +2309,9 @@ namespace AnalysisManagerFragPipePlugIn
                 // In this dictionary, keys are FragPipe parameter names and values are the corresponding file or directory path as defined for the current analysis job
                 var fragPipeConfigParameters = new Dictionary<string, string>
                 {
-                    { "fragpipe-config.bin-diann", EscapeFragPipeWorkFlowParameterPath(fragPipePaths.DiannExe.FullName) },
-                    { "fragpipe-config.bin-python", EscapeFragPipeWorkFlowParameterPath(fragPipePaths.PythonExe.FullName) },
+                    // The following are not needed for FragPipe v25, which does not use DiaNN or Python
+                    // { "fragpipe-config.bin-diann", EscapeFragPipeWorkFlowParameterPath(fragPipePaths.DiannExe.FullName) },
+                    // { "fragpipe-config.bin-python", EscapeFragPipeWorkFlowParameterPath(fragPipePaths.PythonExe.FullName) },
                     { "fragpipe-config.tools-folder", EscapeFragPipeWorkFlowParameterPath(fragPipePaths.ToolsDirectory.FullName) }
                 };
 
